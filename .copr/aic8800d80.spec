@@ -12,6 +12,8 @@ Source0:        %{name}-%{version}.tar.gz
 Provides:       %{name}-kmod-common = %{version}-%{release}
 Requires:       %{name}-kmod >= %{version}
 
+Requires:       usb_modeswitch
+
 BuildArch:      noarch
 
 
