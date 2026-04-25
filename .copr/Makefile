@@ -1,13 +1,10 @@
 project     := aic8800d80
 version     := 1.0
 curpwd      := $(shell pwd)
-# kver        ?= $(shell uname -r)
-# fedoraver   := $(shell sed -n 's/.*Fedora release \([^ ]*\).*/\1/p' /etc/fedora-release 2>/dev/null || echo 0)
 rpmtype     ?= s
+spec		?= .copr/*.spec
 
 # Call from the repo root with:
-# make -f .copr/Makefile srpm outdir=".out" spec=".copr/aic8800d80.spec"
-# make -f .copr/Makefile srpm outdir=".out" spec="fedora/nct6687d.spec"
 # rm -rf .out && mkdir .out && make -f .copr/Makefile clean srpm outdir=.out rpmtype=b
 srpm: install-git
 	$(eval commitcount := $$(shell git rev-list --all --count 2>/dev/null))
@@ -32,7 +29,7 @@ srpm: install-git
 	mkdir -p .tmp/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
 	cp .tmp/*.tar.gz .tmp/rpmbuild/SOURCES/
 	
-	cp .copr/*.spec .tmp/rpmbuild/SPECS/
+	cp ${spec} .tmp/rpmbuild/SPECS/
 	sed -i "s/MAKEFILE_PKGVER/${version}.${commitcount}/g" .tmp/rpmbuild/SPECS/*
 	sed -i "s/MAKEFILE_COMMITHASH/${commithash}/g" .tmp/rpmbuild/SPECS/*
 
